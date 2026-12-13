@@ -1,0 +1,996 @@
+{
+ "K": 6,
+ "time_limit": 10.0,
+ "node_limit": 1000,
+ "cells": {
+  "maxcut|0.1|20": {
+   "proven": 6,
+   "wall_med": 0.009793050005100667,
+   "wall_min": 0.007968699996126816,
+   "wall_max": 0.01419020000321325,
+   "nodes_med": 1,
+   "nodes_max_proven": 1,
+   "inst": [
+    {
+     "F": -15.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.01419020000321325,
+     "status": 0
+    },
+    {
+     "F": -17.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.008368299997528084,
+     "status": 0
+    },
+    {
+     "F": -9.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.00956590000714641,
+     "status": 0
+    },
+    {
+     "F": -18.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.0108238000102574,
+     "status": 0
+    },
+    {
+     "F": -18.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.010020200003054924,
+     "status": 0
+    },
+    {
+     "F": -17.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.007968699996126816,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.1|30": {
+   "proven": 6,
+   "wall_med": 0.010882750000746455,
+   "wall_min": 0.008152199996402487,
+   "wall_max": 0.03185860000667162,
+   "nodes_med": 1,
+   "nodes_max_proven": 5,
+   "inst": [
+    {
+     "F": -26.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.008350200005224906,
+     "status": 0
+    },
+    {
+     "F": -31.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.014244499994674698,
+     "status": 0
+    },
+    {
+     "F": -29.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.008152199996402487,
+     "status": 0
+    },
+    {
+     "F": -31.0,
+     "optimal": true,
+     "nodes": 5,
+     "wall": 0.03185860000667162,
+     "status": 0
+    },
+    {
+     "F": -31.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.008165999999619089,
+     "status": 0
+    },
+    {
+     "F": -35.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.013415299996268004,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.1|40": {
+   "proven": 6,
+   "wall_med": 0.036728200007928535,
+   "wall_min": 0.01587029999063816,
+   "wall_max": 0.06966819999797735,
+   "nodes_med": 1,
+   "nodes_max_proven": 5,
+   "inst": [
+    {
+     "F": -54.0,
+     "optimal": true,
+     "nodes": 5,
+     "wall": 0.06966819999797735,
+     "status": 0
+    },
+    {
+     "F": -52.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.0681170000025304,
+     "status": 0
+    },
+    {
+     "F": -49.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.049906900007044896,
+     "status": 0
+    },
+    {
+     "F": -50.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.023549500008812174,
+     "status": 0
+    },
+    {
+     "F": -52.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.01587029999063816,
+     "status": 0
+    },
+    {
+     "F": -55.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.017606400011572987,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.1|60": {
+   "proven": 6,
+   "wall_med": 1.377453199995216,
+   "wall_min": 0.6687879999954021,
+   "wall_max": 2.2447299000050407,
+   "nodes_med": 126,
+   "nodes_max_proven": 178,
+   "inst": [
+    {
+     "F": -95.0,
+     "optimal": true,
+     "nodes": 157,
+     "wall": 1.702466299990192,
+     "status": 0
+    },
+    {
+     "F": -100.0,
+     "optimal": true,
+     "nodes": 178,
+     "wall": 2.2447299000050407,
+     "status": 0
+    },
+    {
+     "F": -96.0,
+     "optimal": true,
+     "nodes": 35,
+     "wall": 0.6687879999954021,
+     "status": 0
+    },
+    {
+     "F": -104.0,
+     "optimal": true,
+     "nodes": 33,
+     "wall": 1.0371592000010423,
+     "status": 0
+    },
+    {
+     "F": -99.0,
+     "optimal": true,
+     "nodes": 96,
+     "wall": 2.057408499997109,
+     "status": 0
+    },
+    {
+     "F": -101.0,
+     "optimal": true,
+     "nodes": 165,
+     "wall": 1.05244010000024,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.9|20": {
+   "proven": 6,
+   "wall_med": 0.7714026999965427,
+   "wall_min": 0.6184937999933027,
+   "wall_max": 1.0427271999942604,
+   "nodes_med": 313,
+   "nodes_max_proven": 788,
+   "inst": [
+    {
+     "F": -27.0,
+     "optimal": true,
+     "nodes": 788,
+     "wall": 0.9627439999894705,
+     "status": 0
+    },
+    {
+     "F": -25.0,
+     "optimal": true,
+     "nodes": 453,
+     "wall": 0.8068118999945,
+     "status": 0
+    },
+    {
+     "F": -27.0,
+     "optimal": true,
+     "nodes": 350,
+     "wall": 0.733982300007483,
+     "status": 0
+    },
+    {
+     "F": -23.0,
+     "optimal": true,
+     "nodes": 249,
+     "wall": 0.7359934999985853,
+     "status": 0
+    },
+    {
+     "F": -21.0,
+     "optimal": true,
+     "nodes": 191,
+     "wall": 0.6184937999933027,
+     "status": 0
+    },
+    {
+     "F": -27.0,
+     "optimal": true,
+     "nodes": 277,
+     "wall": 1.0427271999942604,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.9|24": {
+   "proven": 6,
+   "wall_med": 4.640804850001587,
+   "wall_min": 2.7175373999925796,
+   "wall_max": 7.002914400000009,
+   "nodes_med": 2490,
+   "nodes_max_proven": 4190,
+   "inst": [
+    {
+     "F": -30.0,
+     "optimal": true,
+     "nodes": 3553,
+     "wall": 6.11329979999573,
+     "status": 0
+    },
+    {
+     "F": -38.0,
+     "optimal": true,
+     "nodes": 1609,
+     "wall": 3.263386899998295,
+     "status": 0
+    },
+    {
+     "F": -34.0,
+     "optimal": true,
+     "nodes": 4190,
+     "wall": 7.002914400000009,
+     "status": 0
+    },
+    {
+     "F": -32.0,
+     "optimal": true,
+     "nodes": 1177,
+     "wall": 2.7175373999925796,
+     "status": 0
+    },
+    {
+     "F": -30.0,
+     "optimal": true,
+     "nodes": 1506,
+     "wall": 2.879027799994219,
+     "status": 0
+    },
+    {
+     "F": -31.0,
+     "optimal": true,
+     "nodes": 3371,
+     "wall": 6.018222800004878,
+     "status": 0
+    }
+   ]
+  },
+  "maxcut|0.9|27": {
+   "proven": 0,
+   "wall_med": 10.01088040000468,
+   "wall_min": 10.00748920001206,
+   "wall_max": 10.01214049999544,
+   "nodes_med": 4597,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -34.0,
+     "optimal": false,
+     "nodes": 3522,
+     "wall": 10.008147100001224,
+     "status": 1
+    },
+    {
+     "F": -43.0,
+     "optimal": false,
+     "nodes": 5982,
+     "wall": 10.01214049999544,
+     "status": 1
+    },
+    {
+     "F": -36.0,
+     "optimal": false,
+     "nodes": 4579,
+     "wall": 10.00748920001206,
+     "status": 1
+    },
+    {
+     "F": -36.0,
+     "optimal": false,
+     "nodes": 4481,
+     "wall": 10.011615800001891,
+     "status": 1
+    },
+    {
+     "F": -40.0,
+     "optimal": false,
+     "nodes": 4616,
+     "wall": 10.01022820000071,
+     "status": 1
+    },
+    {
+     "F": -37.0,
+     "optimal": false,
+     "nodes": 5412,
+     "wall": 10.01153260000865,
+     "status": 1
+    }
+   ]
+  },
+  "maxcut|0.9|30": {
+   "proven": 0,
+   "wall_med": 10.010448950000864,
+   "wall_min": 10.00447540001187,
+   "wall_max": 10.022942299998249,
+   "nodes_med": 3409,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -41.0,
+     "optimal": false,
+     "nodes": 1955,
+     "wall": 10.022942299998249,
+     "status": 1
+    },
+    {
+     "F": -41.0,
+     "optimal": false,
+     "nodes": 3177,
+     "wall": 10.006470799999079,
+     "status": 1
+    },
+    {
+     "F": -41.0,
+     "optimal": false,
+     "nodes": 4717,
+     "wall": 10.00447540001187,
+     "status": 1
+    },
+    {
+     "F": -40.0,
+     "optimal": false,
+     "nodes": 2335,
+     "wall": 10.01196639999398,
+     "status": 1
+    },
+    {
+     "F": -37.0,
+     "optimal": false,
+     "nodes": 3642,
+     "wall": 10.008931500007748,
+     "status": 1
+    },
+    {
+     "F": -45.0,
+     "optimal": false,
+     "nodes": 3980,
+     "wall": 10.019358399993507,
+     "status": 1
+    }
+   ]
+  },
+  "maxcut|0.9|40": {
+   "proven": 0,
+   "wall_med": 10.007062900003802,
+   "wall_min": 10.004952999996021,
+   "wall_max": 10.012602999995579,
+   "nodes_med": 1491,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -52.0,
+     "optimal": false,
+     "nodes": 1040,
+     "wall": 10.012602999995579,
+     "status": 1
+    },
+    {
+     "F": -51.0,
+     "optimal": false,
+     "nodes": 1771,
+     "wall": 10.006932400006917,
+     "status": 1
+    },
+    {
+     "F": -49.0,
+     "optimal": false,
+     "nodes": 1073,
+     "wall": 10.007193400000688,
+     "status": 1
+    },
+    {
+     "F": -57.0,
+     "optimal": false,
+     "nodes": 1647,
+     "wall": 10.008123699997668,
+     "status": 1
+    },
+    {
+     "F": -52.0,
+     "optimal": false,
+     "nodes": 2139,
+     "wall": 10.004952999996021,
+     "status": 1
+    },
+    {
+     "F": -49.0,
+     "optimal": false,
+     "nodes": 1336,
+     "wall": 10.00542570000107,
+     "status": 1
+    }
+   ]
+  },
+  "maxcut|0.9|60": {
+   "proven": 0,
+   "wall_med": 10.006190300002345,
+   "wall_min": 10.00564870001108,
+   "wall_max": 10.009272199997213,
+   "nodes_med": 101,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -85.0,
+     "optimal": false,
+     "nodes": 509,
+     "wall": 10.006145899998955,
+     "status": 1
+    },
+    {
+     "F": -78.0,
+     "optimal": false,
+     "nodes": 107,
+     "wall": 10.006234700005734,
+     "status": 1
+    },
+    {
+     "F": -71.0,
+     "optimal": false,
+     "nodes": 233,
+     "wall": 10.00564870001108,
+     "status": 1
+    },
+    {
+     "F": -92.0,
+     "optimal": false,
+     "nodes": 96,
+     "wall": 10.006013800011715,
+     "status": 1
+    },
+    {
+     "F": -84.0,
+     "optimal": false,
+     "nodes": 55,
+     "wall": 10.009272199997213,
+     "status": 1
+    },
+    {
+     "F": -92.0,
+     "optimal": false,
+     "nodes": 67,
+     "wall": 10.008841899994877,
+     "status": 1
+    }
+   ]
+  },
+  "qubo|0.5|20": {
+   "proven": 6,
+   "wall_med": 0.06899034999514697,
+   "wall_min": 0.012585700009367429,
+   "wall_max": 0.08732690000033472,
+   "nodes_med": 1,
+   "nodes_max_proven": 1,
+   "inst": [
+    {
+     "F": -4380.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.06556499999715015,
+     "status": 0
+    },
+    {
+     "F": -4336.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.07241569999314379,
+     "status": 0
+    },
+    {
+     "F": -3112.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.012585700009367429,
+     "status": 0
+    },
+    {
+     "F": -2680.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.08732690000033472,
+     "status": 0
+    },
+    {
+     "F": -4196.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.052574200002709404,
+     "status": 0
+    },
+    {
+     "F": -4528.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.08026180000160821,
+     "status": 0
+    }
+   ]
+  },
+  "qubo|0.5|30": {
+   "proven": 6,
+   "wall_med": 0.5138401499934844,
+   "wall_min": 0.043462000001454726,
+   "wall_max": 0.7495427999965614,
+   "nodes_med": 16,
+   "nodes_max_proven": 35,
+   "inst": [
+    {
+     "F": -6248.0,
+     "optimal": true,
+     "nodes": 35,
+     "wall": 0.7495427999965614,
+     "status": 0
+    },
+    {
+     "F": -12764.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.043462000001454726,
+     "status": 0
+    },
+    {
+     "F": -7384.0,
+     "optimal": true,
+     "nodes": 15,
+     "wall": 0.4556737999955658,
+     "status": 0
+    },
+    {
+     "F": -6080.0,
+     "optimal": true,
+     "nodes": 19,
+     "wall": 0.572006499991403,
+     "status": 0
+    },
+    {
+     "F": -12076.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.15309579999302514,
+     "status": 0
+    },
+    {
+     "F": -7672.0,
+     "optimal": true,
+     "nodes": 17,
+     "wall": 0.6678949999914039,
+     "status": 0
+    }
+   ]
+  },
+  "qubo|0.5|40": {
+   "proven": 6,
+   "wall_med": 3.92717845000152,
+   "wall_min": 1.9908457999990787,
+   "wall_max": 5.0043006999912905,
+   "nodes_med": 157,
+   "nodes_max_proven": 348,
+   "inst": [
+    {
+     "F": -10916.0,
+     "optimal": true,
+     "nodes": 287,
+     "wall": 4.820346399996197,
+     "status": 0
+    },
+    {
+     "F": -12340.0,
+     "optimal": true,
+     "nodes": 215,
+     "wall": 4.504256400003214,
+     "status": 0
+    },
+    {
+     "F": -12612.0,
+     "optimal": true,
+     "nodes": 47,
+     "wall": 3.165416700008791,
+     "status": 0
+    },
+    {
+     "F": -11536.0,
+     "optimal": true,
+     "nodes": 348,
+     "wall": 5.0043006999912905,
+     "status": 0
+    },
+    {
+     "F": -17296.0,
+     "optimal": true,
+     "nodes": 17,
+     "wall": 1.9908457999990787,
+     "status": 0
+    },
+    {
+     "F": -9904.0,
+     "optimal": true,
+     "nodes": 99,
+     "wall": 3.350100499999826,
+     "status": 0
+    }
+   ]
+  },
+  "qubo|0.5|60": {
+   "proven": 0,
+   "wall_med": 10.006524750002427,
+   "wall_min": 10.00618250000116,
+   "wall_max": 10.007110899998224,
+   "nodes_med": 152,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -12760.0,
+     "optimal": false,
+     "nodes": 103,
+     "wall": 10.006498700007796,
+     "status": 1
+    },
+    {
+     "F": -15872.0,
+     "optimal": false,
+     "nodes": 201,
+     "wall": 10.006237900000997,
+     "status": 1
+    },
+    {
+     "F": -12676.0,
+     "optimal": false,
+     "nodes": 42,
+     "wall": 10.006550799997058,
+     "status": 1
+    },
+    {
+     "F": -12024.0,
+     "optimal": false,
+     "nodes": 206,
+     "wall": 10.00618250000116,
+     "status": 1
+    },
+    {
+     "F": -14860.0,
+     "optimal": false,
+     "nodes": 355,
+     "wall": 10.007110899998224,
+     "status": 1
+    },
+    {
+     "F": -15420.0,
+     "optimal": false,
+     "nodes": 103,
+     "wall": 10.007036999988486,
+     "status": 1
+    }
+   ]
+  },
+  "qubo|1.0|20": {
+   "proven": 6,
+   "wall_med": 0.17340554999827873,
+   "wall_min": 0.14779809999163263,
+   "wall_max": 0.48039179999614134,
+   "nodes_med": 1,
+   "nodes_max_proven": 21,
+   "inst": [
+    {
+     "F": -9044.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.14779809999163263,
+     "status": 0
+    },
+    {
+     "F": -3708.0,
+     "optimal": true,
+     "nodes": 21,
+     "wall": 0.48039179999614134,
+     "status": 0
+    },
+    {
+     "F": -8964.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.1827357000001939,
+     "status": 0
+    },
+    {
+     "F": -6764.0,
+     "optimal": true,
+     "nodes": 5,
+     "wall": 0.288417899995693,
+     "status": 0
+    },
+    {
+     "F": -7948.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.16004099999554455,
+     "status": 0
+    },
+    {
+     "F": -5984.0,
+     "optimal": true,
+     "nodes": 1,
+     "wall": 0.16407539999636356,
+     "status": 0
+    }
+   ]
+  },
+  "qubo|1.0|30": {
+   "proven": 6,
+   "wall_med": 5.182699699995283,
+   "wall_min": 1.808253600000171,
+   "wall_max": 6.401729100005468,
+   "nodes_med": 559,
+   "nodes_max_proven": 883,
+   "inst": [
+    {
+     "F": -7936.0,
+     "optimal": true,
+     "nodes": 784,
+     "wall": 5.0963145999994595,
+     "status": 0
+    },
+    {
+     "F": -14028.0,
+     "optimal": true,
+     "nodes": 33,
+     "wall": 1.808253600000171,
+     "status": 0
+    },
+    {
+     "F": -8244.0,
+     "optimal": true,
+     "nodes": 495,
+     "wall": 5.269084799991106,
+     "status": 0
+    },
+    {
+     "F": -9392.0,
+     "optimal": true,
+     "nodes": 883,
+     "wall": 6.401729100005468,
+     "status": 0
+    },
+    {
+     "F": -10316.0,
+     "optimal": true,
+     "nodes": 623,
+     "wall": 5.90519370000402,
+     "status": 0
+    },
+    {
+     "F": -11584.0,
+     "optimal": true,
+     "nodes": 379,
+     "wall": 4.662126299997908,
+     "status": 0
+    }
+   ]
+  },
+  "qubo|1.0|40": {
+   "proven": 0,
+   "wall_med": 10.004833999999391,
+   "wall_min": 10.00388849999581,
+   "wall_max": 10.009952799999155,
+   "nodes_med": 742,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -17508.0,
+     "optimal": false,
+     "nodes": 563,
+     "wall": 10.006225999997696,
+     "status": 1
+    },
+    {
+     "F": -12544.0,
+     "optimal": false,
+     "nodes": 771,
+     "wall": 10.009952799999155,
+     "status": 1
+    },
+    {
+     "F": -11380.0,
+     "optimal": false,
+     "nodes": 714,
+     "wall": 10.005315499991411,
+     "status": 1
+    },
+    {
+     "F": -11384.0,
+     "optimal": false,
+     "nodes": 568,
+     "wall": 10.00397440000961,
+     "status": 1
+    },
+    {
+     "F": -15552.0,
+     "optimal": false,
+     "nodes": 1060,
+     "wall": 10.00388849999581,
+     "status": 1
+    },
+    {
+     "F": -10180.0,
+     "optimal": false,
+     "nodes": 937,
+     "wall": 10.004352500007371,
+     "status": 1
+    }
+   ]
+  },
+  "qubo|1.0|60": {
+   "proven": 0,
+   "wall_med": 10.007765100002871,
+   "wall_min": 10.006122999999207,
+   "wall_max": 10.042285100003937,
+   "nodes_med": 13,
+   "nodes_max_proven": 0,
+   "inst": [
+    {
+     "F": -5648.0,
+     "optimal": false,
+     "nodes": 102,
+     "wall": 10.042285100003937,
+     "status": 1
+    },
+    {
+     "F": -18972.0,
+     "optimal": false,
+     "nodes": 103,
+     "wall": 10.031680899992352,
+     "status": 1
+    },
+    {
+     "F": -6496.0,
+     "optimal": false,
+     "nodes": 2,
+     "wall": 10.007062799995765,
+     "status": 1
+    },
+    {
+     "F": -9672.0,
+     "optimal": false,
+     "nodes": 2,
+     "wall": 10.008260300004622,
+     "status": 1
+    },
+    {
+     "F": -6772.0,
+     "optimal": false,
+     "nodes": 2,
+     "wall": 10.00726990000112,
+     "status": 1
+    },
+    {
+     "F": -7252.0,
+     "optimal": false,
+     "nodes": 24,
+     "wall": 10.006122999999207,
+     "status": 1
+    }
+   ]
+  }
+ },
+ "live": {
+  "maxcut|0.1|20": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 0.01132099999813363,
+   "wall_med": 0.00759400000970345,
+   "nodes_max": 1
+  },
+  "maxcut|0.1|30": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 0.02950399999099318,
+   "wall_med": 0.007756550003250595,
+   "nodes_max": 5
+  },
+  "maxcut|0.9|20": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 1.0542381000122987,
+   "wall_med": 0.9162313500055461,
+   "nodes_max": 788
+  },
+  "qubo|0.5|20": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 0.0650786999904085,
+   "wall_med": 0.052527800005918834,
+   "nodes_max": 1
+  },
+  "qubo|0.5|30": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 0.5839195000007749,
+   "wall_med": 0.4025802999967709,
+   "nodes_max": 35
+  },
+  "qubo|1.0|20": {
+   "proven_node_limit": 6,
+   "proven_time_limit": 6,
+   "wall_max": 0.40225859999191016,
+   "wall_med": 0.15083160000358475,
+   "nodes_max": 21
+  }
+ },
+ "meta": {
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "erzeugt": "2026-12-13",
+  "OMP_NUM_THREADS": "1"
+ },
+ "checks": 144
+}

@@ -1,0 +1,423 @@
+{
+ "c": 300,
+ "runs": 40,
+ "cells": {
+  "maxcut|0.9|30": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      0.4,
+      0.2,
+      0.025,
+      0.025,
+      0.475,
+      0.075
+     ],
+     "min": 0.025,
+     "mean": 0.19999999999999998,
+     "equal_mean": 0.34166666666666673,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      0.825,
+      1.0,
+      0.975
+     ],
+     "min": 0.825,
+     "mean": 0.9666666666666667,
+     "equal_mean": 0.03333333333333333,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      0.975,
+      1.0,
+      1.0
+     ],
+     "min": 0.975,
+     "mean": 0.9958333333333332,
+     "equal_mean": 0.004166666666666667,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "maxcut|0.9|40": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      0.475,
+      0.975,
+      1.0,
+      0.775,
+      0.825,
+      0.975
+     ],
+     "min": 0.475,
+     "mean": 0.8374999999999999,
+     "equal_mean": 0.11666666666666668,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "maxcut|0.9|60": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      0.625,
+      1.0,
+      1.0,
+      0.4,
+      0.6,
+      0.125
+     ],
+     "min": 0.125,
+     "mean": 0.625,
+     "equal_mean": 0.09999999999999999,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "qubo|0.5|60": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "qubo|1.0|40": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "qubo|1.0|60": {
+   "proven": 0,
+   "rows": {
+    "SA Standard": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "SA abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "Tabu abgestimmt": {
+     "strict_better_inst": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "min": 1.0,
+     "mean": 1.0,
+     "equal_mean": 0.0,
+     "inst_proven": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  }
+ },
+ "meta": {
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "erzeugt": "2026-12-13",
+  "OMP_NUM_THREADS": "1"
+ },
+ "checks": 0
+}
