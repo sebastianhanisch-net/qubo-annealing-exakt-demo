@@ -81,5 +81,5 @@ KERNBOTSCHAFT = (
     "bei n = 60 und kleinem Budget bringt sie etwas (c = 100: 0,36 gegen 0,51). "
     "**Familie:** Ein ±J-Gitter (L = 10) ist für HiGHS leichter als ein Zufallsgraph gleicher Größe (Median 2 gegen 25 Knoten, beide bewiesen) und für SA mit Standardeinstellung bei allen vier Budgets "
     "schwerer als ein Zufallsgraph (gegen einen Graphen mit Mindestgrad 2 bei drei von vier), "
-    "für Tabu nur bei einem von vier; bei L = 12 ist kaum ein Unterschied gesichert. Erfundene Instanzen, n ≤ 60, 6 je Zelle."
+    "für Tabu nur bei einem von vier; bei L = 12 ist kaum ein Unterschied gesichert. Erfundene Instanzen, 6 je Zelle: Max-Cut und Zufalls-QUBO bis n = 60, Gitter bis L = 12 (144 Spins)."
 )

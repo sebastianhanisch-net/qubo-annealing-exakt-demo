@@ -443,3 +443,18 @@ def test_readme_testzahl_und_footer():
     out = subprocess.run([sys.executable, "-m", "pytest", "tests", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True, timeout=120).stdout
     assert f"{m.group(1)} tests collected" in out
     assert readme.rstrip().endswith("Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).")
+
+
+def test_groessen_und_feste_temperatur_wie_in_den_texten():
+    g = D.load("gitter")
+    assert max(cell["n"] for k, cell in g["cells"].items() if k.startswith("grid|")) == 144
+    assert max(cell["n"] for cell in g["cells"].values()) == 144
+    assert "Gitter bis L = 12 (144 Spins)" in C.KERNBOTSCHAFT
+    fest = [(key, c) for key, cell in tab().items() for c, t in cell["tune"].items() if t["sa"][0] == t["sa"][1]]
+    dicht = [(key, c) for key, c in fest if key.startswith("maxcut|0.9|") and int(key.split("|")[2]) >= 30]
+    assert (len(fest), len(dicht), len(tab()) * len(CS)) == (21, 9, 64)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    app = (ROOT / "app.py").read_text(encoding="utf-8")
+    for text in (readme, app):
+        assert "n ≤ 60, 6 je Zelle" not in text and "Mehrfachtests ist nicht korrigiert" in text
+    assert "21 der 64 abgestimmten Einstellungen" in readme and "9 von 12" in readme

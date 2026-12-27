@@ -177,7 +177,7 @@ def test_milp_gleich_aufzaehlung_in_allen_vier_zellen(fam, dens):
         assert r["F"] == pytest.approx(emin, abs=1e-6)
 
 
-def test_milp_k3_linearisierung_lp_schranke_f_minus_3_milp_f_minus_1():
+def test_milp_k3_lp_schranke_ohne_und_mit_festem_spin():
     from scipy.optimize import linprog
 
     inst = maxcut_inst(3, [(0, 1), (1, 2), (0, 2)])
@@ -191,6 +191,8 @@ def test_milp_k3_linearisierung_lp_schranke_f_minus_3_milp_f_minus_1():
         Aub[k, 3 + k] = -1
     lp = linprog(cost, A_ub=Aub, b_ub=np.ones(3), bounds=[(0, 1)] * 6, method="highs")
     assert lp.fun == pytest.approx(-3.0)
+    fest = linprog(cost, A_ub=Aub, b_ub=np.ones(3), bounds=[(0, 0)] + [(0, 1)] * 5, method="highs")  # x_0 = 0 wie in solve_milp bei h = 0
+    assert fest.fun == pytest.approx(-2.0)  # E = -2, also F = -1 = Optimum
 
 
 def test_milp_randfaelle_ohne_kanten_und_ein_knoten():

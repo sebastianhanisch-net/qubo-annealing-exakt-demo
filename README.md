@@ -9,7 +9,7 @@ Interaktive Konzept-Demo zum Vergleich von **Simulated Annealing** (SA), **Tabu-
 **Wann gewinnt ein Annealing gegen einen exakten Löser, und woran hängt das?** Die Antwort in einem Absatz (derselbe Text steht in der App):
 
 <!-- BEGIN kernbotschaft -->
-**Ob Annealing gegen einen exakten Löser gewinnt, hängt in diesen Messungen an drei Dingen** (nicht getrennt variiert: Größe und Dichte sind mit der Beweisbarkeit vermengt; „gewinnt“ heißt hier: unterbietet die 10-s-Zwischenlösung oder die Standardeinstellung). **Größe und Dichte:** HiGHS (scipy, Standardeinstellung, 10 s) beweist dünnen Max-Cut bis n = 60, dichten Max-Cut aber nur bis etwa n = 24 (6 von 6 im gemessenen Lauf, die langsamste Instanz brauchte 7,0 s von 10 s; bei n = 27 keine; unter Last kann die Zeitgrenze einzelne Instanzen kippen); erst wo er nichts mehr beweist, liefern abgestimmtes Annealing oder Tabu Werte, die seine Zwischenlösung nach 10 s unterbieten, ohne Beweis. **Einstellung:** Die Standardwerte dieser Demo scheitern bei dichtem Max-Cut ab n = 30 bei jedem gemessenen Budget (c = 100 bis 3000); bei dünnem Max-Cut ist die Abstimmung bis n = 40 kaum nötig, bei n = 60 und kleinem Budget bringt sie etwas (c = 100: 0,36 gegen 0,51). **Familie:** Ein ±J-Gitter (L = 10) ist für HiGHS leichter als ein Zufallsgraph gleicher Größe (Median 2 gegen 25 Knoten, beide bewiesen) und für SA mit Standardeinstellung bei allen vier Budgets schwerer als ein Zufallsgraph (gegen einen Graphen mit Mindestgrad 2 bei drei von vier), für Tabu nur bei einem von vier; bei L = 12 ist kaum ein Unterschied gesichert. Erfundene Instanzen, n ≤ 60, 6 je Zelle.
+**Ob Annealing gegen einen exakten Löser gewinnt, hängt in diesen Messungen an drei Dingen** (nicht getrennt variiert: Größe und Dichte sind mit der Beweisbarkeit vermengt; „gewinnt“ heißt hier: unterbietet die 10-s-Zwischenlösung oder die Standardeinstellung). **Größe und Dichte:** HiGHS (scipy, Standardeinstellung, 10 s) beweist dünnen Max-Cut bis n = 60, dichten Max-Cut aber nur bis etwa n = 24 (6 von 6 im gemessenen Lauf, die langsamste Instanz brauchte 7,0 s von 10 s; bei n = 27 keine; unter Last kann die Zeitgrenze einzelne Instanzen kippen); erst wo er nichts mehr beweist, liefern abgestimmtes Annealing oder Tabu Werte, die seine Zwischenlösung nach 10 s unterbieten, ohne Beweis. **Einstellung:** Die Standardwerte dieser Demo scheitern bei dichtem Max-Cut ab n = 30 bei jedem gemessenen Budget (c = 100 bis 3000); bei dünnem Max-Cut ist die Abstimmung bis n = 40 kaum nötig, bei n = 60 und kleinem Budget bringt sie etwas (c = 100: 0,36 gegen 0,51). **Familie:** Ein ±J-Gitter (L = 10) ist für HiGHS leichter als ein Zufallsgraph gleicher Größe (Median 2 gegen 25 Knoten, beide bewiesen) und für SA mit Standardeinstellung bei allen vier Budgets schwerer als ein Zufallsgraph (gegen einen Graphen mit Mindestgrad 2 bei drei von vier), für Tabu nur bei einem von vier; bei L = 12 ist kaum ein Unterschied gesichert. Erfundene Instanzen, 6 je Zelle: Max-Cut und Zufalls-QUBO bis n = 60, Gitter bis L = 12 (144 Spins).
 <!-- END kernbotschaft -->
 
 Was die Aussagen **nicht** sagen: nichts über Annealing im Allgemeinen („Annealing schlägt exakte Löser“ steht nirgends; es geht um den Wert, den ein bestimmter Löser nach 10 s hat, und um den Beweis, den er dann nicht liefert), nichts über andere Löser, andere Rechner oder mehr Zeit, nichts über echte Daten, nichts über Quantenhardware, keine Zeitangaben als Verfahrensvergleich (Wandzeiten stehen nur als Band, der Vergleich zählt Δ-Bewertungen und Knoten; Ausnahme: das Verhältnis HiGHS ÷ Min-Cut bei Klasse A, nur als Größenordnung auf diesem Rechner).
@@ -22,8 +22,8 @@ Minimiert wird die Energie eines Ising-Modells, F(s) = const + Σ hᵢ sᵢ + Σ
 
 * **Erfolg** = Anteil der Läufe je Instanz, die den Bezugswert erreichen; Mittel mit Standardfehler über 6 Messinstanzen (je 40 Läufe). **Bezugswert:** das von HiGHS als optimal gemeldete Optimum (Status optimal, `mip_rel_gap = 0`; den Zielwert rechnet der eigene Prüfer aus der Kantenliste neu, die Optimalität selbst ist eine Angabe von HiGHS, gestützt durch die Aufzählung in den Orakeltests und dadurch, dass kein Heuristik-Lauf darunter lag), sonst der beste gefundene Wert (zirkulär, so benannt).
 * **Budget** B = c · n Δ-Bewertungen mit c ∈ {100, 300, 1000, 3000} (SA: Vorschläge; Tabu: n je Iteration); bei HiGHS gilt in der Beweismessung die Zeitgrenze von 10 s, in der Live-Probe und im Gitter-Vergleich werden Knoten gezählt. Zähleinheit ist in jedem Vergleich genannt.
-* **SA:** Metropolis-Regel, geometrischer Plan; Temperatur = Faktor × u, u = mittlere Betragssumme einer Zeile der Kopplungen plus |h| (bei Max-Cut der mittlere Grad). **Standard** (1,0; 0,1) ist eine Festlegung dieser Demo, nicht aus der Literatur. **Abgestimmt** heißt das beste von 36 Paaren (T₀-Faktor ∈ {0,003; 0,01; 0,03; 0,1; 0,3; 1,0} × Tend-Faktor ∈ {0,0001 bis 0,1}, Tend ≤ T₀) je Zelle und Budget, gewählt auf 8 anderen Instanzen (Abstimm-Zufalls-Seeds ab 9000, Mess-Seeds ab 100000). **Tabu:** 1-Flip, Aspiration, Dauer = Faktor · n, gerundet und höchstens n − 2, plus eine Zufallszahl von 0 bis 3 je Zug (Standard-Faktor 0,2; Raster {0,03; 0,1; 0,2; 0,3; 0,5}).
-* **Verdikt** je Differenz: gepaarte Differenz gegen 2,571 Standardfehler (6 Instanzen, 5 Freiheitsgrade): besser, schlechter, gleich (auf allen Instanzen genau gleich) oder unentschieden. Beim Gitter: schwerer, leichter oder unentschieden.
+* **SA:** Metropolis-Regel, geometrischer Plan; Temperatur = Faktor × u, u = mittlere Betragssumme einer Zeile der Kopplungen plus |h| (bei Max-Cut der mittlere Grad). **Standard** (1,0; 0,1) ist eine Festlegung dieser Demo, nicht aus der Literatur. Das Raster erlaubt Tend = T₀, also eine feste Temperatur ohne Abkühlen: so sind 21 der 64 abgestimmten Einstellungen der Haupttabelle, bei dichtem Max-Cut ab n = 30 sind es 9 von 12. **Abgestimmt** heißt das beste von 36 Paaren (T₀-Faktor ∈ {0,003; 0,01; 0,03; 0,1; 0,3; 1,0} × Tend-Faktor ∈ {0,0001 bis 0,1}, Tend ≤ T₀) je Zelle und Budget, gewählt auf 8 anderen Instanzen (Abstimm-Zufalls-Seeds ab 9000, Mess-Seeds ab 100000). **Tabu:** 1-Flip, Aspiration, Dauer = Faktor · n, gerundet und höchstens n − 2, plus eine Zufallszahl von 0 bis 3 je Zug (Standard-Faktor 0,2; Raster {0,03; 0,1; 0,2; 0,3; 0,5}).
+* **Verdikt** je Differenz: gepaarte Differenz gegen 2,571 Standardfehler (6 Instanzen, 5 Freiheitsgrade): besser, schlechter, gleich (auf allen Instanzen genau gleich) oder unentschieden. Beim Gitter: schwerer, leichter oder unentschieden, hier ungepaart (Gitter und Vergleichsgraph sind verschiedene Instanzen; Standardfehler √(se₁² + se₂²)). Jedes Verdikt ist für sich geprüft, für Mehrfachtests ist nicht korrigiert.
 * **Eingefroren:** alles Teure steht in `data/qae_*.json`, erzeugt von `tools/qae_make_tables.py` (Entscheidungsregeln im Kopf des Skripts, vor dem Lauf festgelegt; `--check` rechnet Stichproben neu). **Live** wird nur Kleines gerechnet (HiGHS mit 1000 Knoten statt einer Zeitgrenze, 40 Läufe auf einer Instanz, Gitter L ≤ 8, Aufzählung bis n = 20).
 
 ## Befunde (gemessen, keine Behauptungen)
@@ -61,7 +61,7 @@ Alles wurde mit den eigenen Modulen und neuen Zufalls-Seeds neu gerechnet; die Z
 
 ## Ehrliche Grenzen
 
-* **Erfundene Instanzen, n ≤ 60, 6 je Zelle:** die Verdikte beruhen auf 6 Instanzen und der t-Regel; eine Zelle ist ein Hinweis, die Richtung über viele Zellen ein stärkerer. Nichts gilt für echte Daten oder andere Familien.
+* **Erfundene Instanzen, Verdikte aus 6 je Zelle** (Max-Cut und Zufalls-QUBO bis n = 60, Gitter bis 144 Spins, Frustration bis n = 64): die Verdikte beruhen auf 6 Instanzen und der t-Regel; eine Zelle ist ein Hinweis, die Richtung über viele Zellen ein stärkerer. Jedes Verdikt ist für sich geprüft, für Mehrfachtests ist nicht korrigiert. Nichts gilt für echte Daten oder andere Familien.
 * **Ein Löser, eine Zeitgrenze:** HiGHS in `scipy`, Standardeinstellung, einfache Linearisierung, ein Faden, 10 s. Ein anderer Löser (BiqMac, Gurobi, ein Löser mit Schnittebenen), eine stärkere Formulierung oder mehr Zeit verschiebt die Beweisgrenze; sie hängt auch am Rechner. Wandzeiten stehen nur als Band.
 * **Standard ist eine Festlegung** dieser Demo; mit anderen Voreinstellungen fielen die Verdikte anders aus. „Abgestimmt“ ist bei 31 von 64 Zellen am Rand des Rasters eine Untergrenze dessen, was Abstimmen erreichen könnte.
 * **Bezugswert:** ohne Beweis ist er der beste gefundene Wert, also zirkulär; „Erfolg“ ist dann relativ zu dem, was gefunden wurde.
@@ -70,12 +70,12 @@ Alles wurde mit den eigenen Modulen und neuen Zufalls-Seeds neu gerechnet; die Z
 * **Roof Duality** fixiert Variablen als **starke** Menge (fest in allen Grundzuständen) bei Zufalls-QUBO und n = 20 im Mittel 99 % / 82 % / 36 % der Variablen bei d = 0,1 / 0,3 / 0,5 und keine bei d = 1,0 (nur n = 20 gemessen, größere n nicht); „mindestens ein Grundzustand“ gilt für die schwache Menge (bei dünnem Max-Cut p = 0,1 im Mittel 52 %). Bei Max-Cut ist wegen der Spiegelung keine Variable in allen Grundzuständen fest.
 * **Landschaft:** eingefrorene Aufzählung bis n = 20 mit 4 bis 10 Instanzen je Zelle; „strikte Minima“ erklären die Schwierigkeit nicht einheitlich, es hängt an der Familie.
 * **Quantenhardware:** nicht Gegenstand; es gibt keine Quantenvorteil-Aussage.
-* Literatur wurde nicht im Volltext gelesen; siehe unten.
+* Die Literatur ist nur zum Teil gelesen; siehe unten.
 
 ## Verifikation
 
 * **Module gegen Definition:** Δ-Bewertung gegen volle Neubewertung, Zustand und Energie von SA und Tabu nach dem Lauf gegen eine Neubewertung, kein Lauf unter dem Optimum (`tests/test_anneal_exact.py`); die Zufallsfolgen gegen SplitMix64 (eingefrorene Referenzwerte, `tests/test_kopien.py`).
-* **Orakel** (`tests/test_oracle_qubo_annealing_exakt.py`): HiGHS-Linearisierung gegen eigene Aufzählung aus der Kantenliste (alle vier Zellen), Profil-Dynamik für das Gitter gegen Aufzählung (L = 3, 4), Min-Cut gegen Aufzählung (n = 14), Roof Duality (starke und schwache Menge) gegen die Grundzustände (n = 12), Handbeispiele (Prisma: Schnitt 7, F = −5; K3: LP-Schranke F = −3, MILP-Optimum F = −1 bei Schnitt 2, in der QUBO-Energie E = −Schnitt also −3 und −2).
+* **Orakel** (`tests/test_oracle_qubo_annealing_exakt.py`): HiGHS-Linearisierung gegen eigene Aufzählung aus der Kantenliste (alle vier Zellen), Profil-Dynamik für das Gitter gegen Aufzählung (L = 3, 4), Min-Cut gegen Aufzählung (n = 14), Roof Duality (starke und schwache Menge) gegen die Grundzustände (n = 12), Handbeispiele (Prisma: Schnitt 7, F = −5; K3: MILP-Optimum F = −1 bei Schnitt 2; die LP-Schranke der Linearisierung ist ohne festgehaltenen Spin F = −3, mit dem Spin, den `solve_milp` bei h = 0 festhält, schon F = −1).
 * **Verdikte** an von Hand gesetzten Werten (`tests/test_verdicts.py`), **Randfälle** (n = 1, 2, keine Kanten, Spiegelung, Budget an den Rändern; `tests/test_edge_cases.py`), **Live-Rechnungen** und jeder Live-Knopf der App (`tests/test_live.py`).
 * **Zahlen:** `tests/test_claims.py` rechnet die meisten README-Zahlen aus den eingefrorenen Tabellen nach (dazu die Zählung der Prüfungen: 304 Lauf-Prüfungen, davon 188 in Zellen mit bewiesenen Instanzen, und 272 Wertprüfungen „MILP-Wert gleich Prüfer“ in den Dateien) und führt `tools/qae_make_tables.py --check` aus (Stichproben neu gerechnet, Band 0,06).
 * **Presets:** vollständig, Werte innerhalb der Reglergrenzen, keine zwei gleich, jeder Name und jede Hilfe gegen die Tabellen (`tests/test_presets.py`, `tests/test_claims.py`); Layout und AppTest-Rauchtest (`tests/test_layout.py`, `tests/test_app.py`), Footer, Laufzeit-Importe.
@@ -100,17 +100,21 @@ Alles wurde mit den eigenen Modulen und neuen Zufalls-Seeds neu gerechnet; die Z
 
 ## Bewusst nicht umgesetzt
 
-Kein Parallel Tempering und kein Quanten-Annealing; kein Matching-Verfahren für planare Graphen; keine anderen Löser als HiGHS; keine Strafgewichte und keine Übersetzung von Problemen in eine Matrix (andere Stücke der Reihe); keine echten Daten; kein n über 60; keine Zeitgrenze live (stattdessen Knotengrenze).
+Kein Parallel Tempering und kein Quanten-Annealing; kein Matching-Verfahren für planare Graphen; keine anderen Löser als HiGHS; keine Strafgewichte und keine Übersetzung von Problemen in eine Matrix (andere Stücke der Reihe); keine echten Daten; bei Max-Cut und Zufalls-QUBO kein n über 60; keine Zeitgrenze live (stattdessen Knotengrenze).
 
 ## Literatur
+
+An der Quelle gelesen:
+
+* I. Dunning, S. Gupta, J. Silberholz, „What works best when? A systematic evaluation of heuristics for Max-Cut and QUBO“, INFORMS J. Comput. 30, 2018 (Autorenfassung; Zusammenfassung, Einleitung, Teile der Abschnitte 3 und 4): keine Heuristik dominiert, nur 14 % der Arbeiten vergleichen unter gleichen Abbruchkriterien; Begründung für gleiches Budget. Die Parameter der Heuristiken blieben dort auf den Werten der Originalarbeiten (Abschnitt 3); das Abstimmen hier geht darüber hinaus.
+* G. Pardella, F. Liers, „Exact ground states of large two-dimensional planar Ising spin glasses“, Phys. Rev. E 78, 2008 (arXiv 0801.3143; Einleitung, Modell): auf ebenen Gittern mit freiem Rand in mindestens einer Richtung und ohne Feld sind Grundzustände in Polynomialzeit exakt bestimmbar, über ein Matching.
 
 Nicht im Volltext gelesen; Angaben aus Kurzfassungen (K), Suchtreffern (S) oder dem Gedächtnis (G), vor Veröffentlichung am Original zu prüfen:
 
 * F. Barahona, „On the computational complexity of Ising spin glass models“, J. Phys. A 15, 1982 (K): planar ohne Feld polynomial, mit Feld und im Dreidimensionalen NP-schwer.
-* F. Hadlock, „Finding a maximum cut of a planar graph in polynomial time“, SIAM J. Comput. 4, 1975 (S): nichtnegative Gewichte; für gemischte Vorzeichen Barahona sowie Pardella und Liers, „Exact ground states of large two-dimensional planar Ising spin glasses“, Phys. Rev. E 78, 2008 (K).
+* F. Hadlock, „Finding a maximum cut of a planar graph in polynomial time“, SIAM J. Comput. 4, 1975 (S): nichtnegative Gewichte; für gemischte Vorzeichen Barahona sowie Pardella und Liers (oben).
 * P. L. Hammer, P. Hansen, B. Simeone, „Roof duality, complementation and persistency in quadratic 0–1 optimization“, Math. Program. 28, 1984 (S); E. Boros, P. L. Hammer, „Pseudo-Boolean optimization“, Discrete Appl. Math. 123, 2002 (S, nur Verzeichnis).
 * S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi, „Optimization by simulated annealing“, Science 220, 1983 (G); F. Glover, G. Kochenberger, B. Alidaee, „Adaptive memory tabu search for binary quadratic programs“, Management Science 44, 1998 (S).
-* I. Dunning, S. Gupta, J. Silberholz, „What works best when? A systematic evaluation of heuristics for Max-Cut and QUBO“, INFORMS J. Comput. 30, 2018 (K): keine Heuristik dominiert, nur wenige Arbeiten vergleichen unter gleichem Abbruchkriterium; Begründung für gleiches Budget und abgestimmte Vergleichsverfahren.
 
 ## Lokal ausführen
 
@@ -129,7 +133,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-156 Tests, ohne Netz.
+157 Tests, ohne Netz.
 
 ## Urheberschaft
 

@@ -104,7 +104,7 @@ def test_maxcut_hat_nie_eine_starke_menge():
 
 
 def test_handbeispiel_prisma_k3_und_falle():
-    """Prisma (zwei Dreiecke, drei Verbindungen): von Hand Schnitt 7 von 9 Kanten, F = 9 - 14 = -5. K3: F = 3 - 2 * 2 = -1, LP-Schranke -3 ist nicht erreichbar."""
+    """Prisma (zwei Dreiecke, drei Verbindungen): von Hand Schnitt 7 von 9 Kanten, F = 9 - 14 = -5. K3: F = 3 - 2 * 2 = -1."""
     edges = [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)]
     inst = IN._from_edges("maxcut", 6, edges, [1.0] * 9)
     E = _brute(inst)

@@ -112,7 +112,7 @@ with st.sidebar:
     n = st.select_slider("Knotenzahl n", options("n_sel"), key="n_sel", help="Zahl der Spins beziehungsweise Variablen.")
     c = st.select_slider("Budget c (B = c · n Δ-Bewertungen)", options("c_sel"), key="c_sel", help="Je größer c, desto länger sucht die Heuristik.")
     einst = st.radio("Einstellung des Annealings", options("einst_sel"), key="einst_sel",
-                     help="Standard: feste Temperaturen. Abgestimmt: das beste von 36 Paaren auf getrennten Instanzen. Übertragen: die bei n = 30 gewählte Einstellung, unverändert bei diesem n.")
+                     help="Standard: T0 = 1,0 u und Tend = 0,1 u. Abgestimmt: das beste von 36 Paaren auf getrennten Instanzen. Übertragen: die bei n = 30 gewählte Einstellung, unverändert bei diesem n.")
     st.markdown("**Live-Instanz**")
     seed = st.number_input("Zufalls-Seed der Live-Instanz", *bounds("seed_input"), key="seed_input", step=1)
     st.button("🎲 Neue Instanz generieren", width="stretch", on_click=randomize_seed)
@@ -153,6 +153,7 @@ ref_txt = ("von HiGHS als optimal gemeldetes Optimum (10 s; Zielwert vom eigenen
            "bester gefundener Wert aller Läufe und der HiGHS-Zwischenlösung (zirkulär, kein Beweis)")
 st.caption(f"Bezugswert: {ref_txt}. Balken: Mittel über 6 Instanzen, Striche: Standardfehler; Umrandung: die gewählte Einstellung. "
            f"Abgestimmte Einstellung bei diesem c: ($T_0$-Faktor, $T_\\text{{end}}$-Faktor) = ({EV.gde(tune['sa'][0])}; {EV.gde(tune['sa'][1])}), Tabu-Dauer {EV.gde(tune['tabu'])} · n"
+           + ("; beide Faktoren gleich heißt feste Temperatur, ohne Abkühlen" if tune["sa"][0] == tune["sa"][1] else "")
            + ("; liegt am Rand des Rasters (Untergrenze dessen, was Abstimmen erreichen könnte)." if any(tune["sa_edge"]) else "."))
 
 # --- Kernfrage -----------------------------------------------------------------------------------------------------------------------------
@@ -318,7 +319,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Erfundene Instanzen, n ≤ 60, 6 je Zelle** | Die Aussagen gelten für diese Zellen und Erzeuger; für andere Dichten, Größen oder echte Daten ist nichts gemessen. | – |
+| **Erfundene Instanzen, Verdikte aus 6 je Zelle** (Max-Cut und Zufalls-QUBO bis n = 60, Gitter bis 144 Spins, Frustration bis n = 64) | Die Aussagen gelten für diese Zellen und Erzeuger; für andere Dichten, Größen oder echte Daten ist nichts gemessen. Jedes Verdikt ist für sich geprüft, für Mehrfachtests ist nicht korrigiert: unter vielen Verdikten sind einzelne „besser“ oder „schwerer“ auch ohne Unterschied zu erwarten. | – |
 | **HiGHS in `scipy`, Standardeinstellung, 10 s** | Ein anderer Löser, eine stärkere Formulierung oder mehr Zeit verschiebt die Beweisgrenze; die Grenze hängt auch am Rechner. | – |
 | **Standard = (1,0; 0,1) · u** | Das ist eine Festlegung dieser Demo. Eine andere Voreinstellung gäbe andere Verdikte; „abgestimmt“ ist am Rand des Rasters eine Untergrenze. | – |
 | **„Planar“ = ±J-Gitter, offener Rand, kein Feld** | Nur für dieses Gitter gemessen und nur mit HiGHS; ein Torus ist nicht planar. Das polynomiale Verfahren für planare Graphen ist hier nicht gebaut. | – |
@@ -350,7 +351,7 @@ $$F(s) = c_0 + \sum_i h_i s_i + \sum_{i<j} J_{ij}\, s_i s_j .$$
 
 **Roof Duality:** Die Posiform bekommt ein Max-Flow-Netz mit $2n + 2$ Knoten. Aus dem Restnetz folgt eine untere Schranke $L \le \min E$ und die starke Menge fester Variablen (in allen Grundzuständen gleich).
 
-**Literatur** (keine Quelle im Volltext gelesen, vor Veröffentlichung am Original zu prüfen; Lesestufe in Klammern: K Kurzfassung, S Suchtreffer, G Gedächtnis): Barahona (1982), On the computational complexity of Ising spin glass models, J. Phys. A 15 (K); Hadlock (1975), Finding a maximum cut of a planar graph in polynomial time, SIAM J. Comput. 4 (S); Pardella und Liers (2008), Exact ground states of large two-dimensional planar Ising spin glasses, Phys. Rev. E 78 (K); Hammer, Hansen und Simeone (1984), Roof duality, complementation and persistency in quadratic 0–1 optimization, Math. Program. 28 (S); Boros und Hammer (2002), Pseudo-Boolean optimization, Discrete Appl. Math. 123 (S); Kirkpatrick, Gelatt und Vecchi (1983), Optimization by simulated annealing, Science 220 (G); Glover, Kochenberger und Alidaee (1998), Adaptive memory tabu search for binary quadratic programs, Management Science 44 (S); Dunning, Gupta und Silberholz (2018), What works best when? A systematic evaluation of heuristics for Max-Cut and QUBO, INFORMS J. Comput. 30 (K).
+**Literatur.** An der Quelle gelesen: Dunning, Gupta und Silberholz (2018), What works best when? A systematic evaluation of heuristics for Max-Cut and QUBO, INFORMS J. Comput. 30 (Zusammenfassung, Einleitung, Teile der Abschnitte 3 und 4); Pardella und Liers (2008), Exact ground states of large two-dimensional planar Ising spin glasses, Phys. Rev. E 78 (Einleitung, Modell). Nicht im Volltext gelesen, vor Veröffentlichung am Original zu prüfen (Lesestufe in Klammern: K Kurzfassung, S Suchtreffer, G Gedächtnis): Barahona (1982), On the computational complexity of Ising spin glass models, J. Phys. A 15 (K); Hadlock (1975), Finding a maximum cut of a planar graph in polynomial time, SIAM J. Comput. 4 (S); Hammer, Hansen und Simeone (1984), Roof duality, complementation and persistency in quadratic 0–1 optimization, Math. Program. 28 (S); Boros und Hammer (2002), Pseudo-Boolean optimization, Discrete Appl. Math. 123 (S); Kirkpatrick, Gelatt und Vecchi (1983), Optimization by simulated annealing, Science 220 (G); Glover, Kochenberger und Alidaee (1998), Adaptive memory tabu search for binary quadratic programs, Management Science 44 (S).
 
 Planare Graphen ohne Feld sind für Max-Cut polynomial lösbar (Hadlock: nichtnegative Gewichte; gemischte Vorzeichen: Barahona, Pardella und Liers); ein Feld macht auch das planare Modell NP-schwer. Dieses Verfahren ist hier **nicht** gebaut.
         """
